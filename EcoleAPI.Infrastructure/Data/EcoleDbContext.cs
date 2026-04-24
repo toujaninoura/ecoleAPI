@@ -1,9 +1,11 @@
 using EcoleAPI.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcoleAPI.Infrastructure.Data;
 
-public class EcoleDbContext : DbContext
+public class EcoleDbContext : IdentityDbContext<AppUser>
 {
     public EcoleDbContext(DbContextOptions<EcoleDbContext> options) : base(options)
     {

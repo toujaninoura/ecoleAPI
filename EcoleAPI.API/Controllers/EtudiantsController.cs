@@ -4,12 +4,14 @@ using EcoleAPI.Application.DTOs;
 using EcoleAPI.Application.Interfaces;
 using EcoleAPI.Domain.Entities;
 using EcoleAPI.Domain.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EcoleAPI.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class EtudiantsController : ControllerBase
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -55,6 +57,7 @@ public class EtudiantsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<EtudiantDto>>> Create([FromBody] CreateEtudiantRequest request)
     {
         var existing = await _unitOfWork.Etudiants.GetByEmailAsync(request.Email);
@@ -73,6 +76,7 @@ public class EtudiantsController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<EtudiantDto>>> Update(int id, [FromBody] UpdateEtudiantRequest request)
     {
         var etudiant = await _unitOfWork.Etudiants.GetByIdAsync(id);
@@ -90,6 +94,7 @@ public class EtudiantsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<bool>>> Delete(int id)
     {
         var etudiant = await _unitOfWork.Etudiants.GetByIdAsync(id);
