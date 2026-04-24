@@ -24,9 +24,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\EcoleAPI.Domain\EcoleAPI.Domain.csproj" />
     <ProjectReference Include="..\EcoleAPI.Application\EcoleAPI.Application.csproj" />
     <ProjectReference Include="..\EcoleAPI.Infrastructure\EcoleAPI.Infrastructure.csproj" />
+    <ProjectReference Include="..\EcoleAPI.API\EcoleAPI.API.csproj" />
   </ItemGroup>
 
 </Project>

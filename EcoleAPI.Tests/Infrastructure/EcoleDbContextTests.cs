@@ -84,7 +84,7 @@ public class EcoleDbContextTests
     }
 
     [Test]
-    public async Task should_return_not_null_when_etudiant_not_found()
+    public async Task should_return_null_when_etudiant_not_found()
     {
         var result = await _context.Etudiants.FirstOrDefaultAsync(e => e.Id == 9999);
         result.Should().BeNull();

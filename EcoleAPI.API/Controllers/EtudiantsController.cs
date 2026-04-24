@@ -28,6 +28,9 @@ public class EtudiantsController : ControllerBase
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
+        if (page < 1) page = 1;
+        if (pageSize < 1 || pageSize > 100) pageSize = 10;
+
         var (items, totalCount) = await _unitOfWork.Etudiants.GetPagedAsync(page, pageSize);
         var dtos = _mapper.Map<IEnumerable<EtudiantDto>>(items);
         var result = new PagedResult<EtudiantDto>
